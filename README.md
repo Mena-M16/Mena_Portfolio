@@ -1,16 +1,33 @@
-# React + Vite
+# Mena Mulugeta – Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive personal portfolio showcasing my projects, technical skills, and experience as a Software Engineering student interested in frontend and full-stack development.
 
-Currently, two official plugins are available:
+## About
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+I'm a Software Engineering student at Wollo University passionate about building responsive, user-friendly web applications and learning modern development technologies.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript
+- Tailwind CSS
+- HTML & CSS
+- Git & GitHub
 
-## Expanding the ESLint configuration
+## Featured Projects
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Tripful – Travel Agency Website
+A responsive travel agency website designed to showcase destinations and provide an engaging browsing experience.
+
+### Inventory Management System
+A Java desktop application built with Java Swing and MySQL for managing products, inventory, and user access.
+
+## Contact
+
+- GitHub: https://github.com/Mena-M16
+- LinkedIn: https://www.linkedin.com/in/mena-mulugeta
+- Email: menmek1997@gmail.com
+
+---
+
+Built with React and Vite.
