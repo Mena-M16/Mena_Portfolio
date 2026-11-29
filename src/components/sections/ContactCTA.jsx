@@ -1,19 +1,13 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowUpRight, Send } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 function ContactCTA() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
-    message: "",
-  });
-
-  const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState({
-    type: "",
     message: "",
   });
 
@@ -27,51 +21,20 @@ function ContactCTA() {
     }));
   };
 
-  // Submit contact form
-  const handleSubmit = async (e) => {
+  // Open the visitor's email application
+  const handleSubmit = (e) => {
     e.preventDefault();
 
-    setLoading(true);
-    setStatus({ type: "", message: "" });
+    const subject = encodeURIComponent(formData.subject);
 
-    try {
-      const response = await fetch(
-        "http://localhost:5000/api/contact",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
-      );
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\n` +
+        `Email: ${formData.email}\n\n` +
+        `Message:\n${formData.message}`
+    );
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Something went wrong.");
-      }
-
-      setStatus({
-        type: "success",
-        message: "Your message was sent successfully!",
-      });
-
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
-
-    } catch (error) {
-      setStatus({
-        type: "error",
-        message: error.message || "Unable to send your message.",
-      });
-    } finally {
-      setLoading(false);
-    }
+    window.location.href =
+      `mailto:menmek1997@gmail.com?subject=${subject}&body=${body}`;
   };
 
   const inputClass =
@@ -173,31 +136,12 @@ function ContactCTA() {
             required
           />
 
-          {status.message && (
-            <p
-              role="status"
-              aria-live="polite"
-              className={`text-sm ${
-                status.type === "success"
-                  ? "text-green-500"
-                  : "text-red-500"
-              }`}
-            >
-              {status.message}
-            </p>
-          )}
-
           <button
             type="submit"
-            disabled={loading}
-            className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-7 py-3 font-semibold text-white transition hover:-translate-y-1 hover:bg-cyan-600 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-7 py-3 font-semibold text-white transition hover:-translate-y-1 hover:bg-cyan-600"
           >
-            {loading ? "Sending..." : "Send Message"}
-            {loading ? (
-              <Send size={18} />
-            ) : (
-              <ArrowUpRight size={18} />
-            )}
+            Send Message
+            <ArrowUpRight size={18} />
           </button>
         </form>
       </motion.div>
