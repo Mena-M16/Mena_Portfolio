@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Light theme */
+:root {
+  --bg: #F7F9FC;
+  --surface: #FFFFFF;
+  --text: #111827;
+  --muted: #64748B;
+  --accent: #06B6D4;
+  --border: #E8EEF5;
+}
+
+/* Dark theme */
+:root[data-theme="dark"] {
+  --bg: #0B1220;
+  --surface: #111C2E;
+  --text: #F3F4F6;
+  --muted: #A3B0C2;
+  --accent: #22D3EE;
+  --border: #263449;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+.hero-blue-shape {
+  position: absolute;
+  top: 180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 75%;
+  background: #0753B8;
+  border-radius: 50% 50% 0 0 / 12% 12% 0 0;
+  z-index: -1;
+  pointer-events: none;
+}
